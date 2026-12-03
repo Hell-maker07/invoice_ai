@@ -1,0 +1,69 @@
+flowchart TB
+    subgraph Client["Frontend Layer (React + TypeScript + Vite + Tailwind)"]
+        UI_Dash["Dashboard & KPI Telemetry"]
+        UI_Upload["Invoice Upload & 1-Click Demos"]
+        UI_Agent["8-Stage Agent Execution Timeline"]
+        UI_Results["Verification Results & Reports"]
+        UI_Review["Human Review Center"]
+        UI_PO["Purchase Order Management"]
+        UI_Eval["Evaluation Metrics Dashboard"]
+    end
+
+    subgraph API["Backend API Layer (FastAPI + Pydantic)"]
+        EP_Inv["/api/invoices/* & /api/demo/*"]
+        EP_PO["/api/purchase-orders/* & /api/vendors"]
+        EP_Rev["/api/reviews/*"]
+        EP_Rep["/api/invoices/{id}/report/{pdf,json}"]
+        EP_Eval["/api/evaluation/* & /api/dashboard/stats"]
+    end
+
+    subgraph Agent["Autonomous Agent Orchestration Layer (State Machine)"]
+        SM["InvoiceVerificationAgent"]
+        Reg["ToolRegistry (Whitelisted Tools Only)"]
+        T1["1. extract_invoice()"]
+        T2["2. validate_invoice()"]
+        T3["3. retrieve_purchase_order()"]
+        T4["4. compare_invoice_with_po()"]
+        T5["5. recalculate_invoice()"]
+        T6["6. classify_discrepancies()"]
+        T7["7. generate_verification_report()"]
+        T8["8. request_human_review()"]
+    end
+
+    subgraph Extraction["AI & Document Processing"]
+        PyMuPDF["PyMuPDF PDF Parser"]
+        Tesseract["Tesseract OCR (Scanned PDF / JPG / PNG)"]
+        PromptGuard["Prompt Injection Guardrail"]
+        Gemini["Google Gemini API (Strict Pydantic Schema)"]
+        Fallback["Labelled Local Deterministic Fallback"]
+    end
+
+    subgraph Verification["Deterministic Verification & Guardrails"]
+        Guard["Missing Field / Low Confidence / Duplicate / Invalid Data Guardrails"]
+        Matcher["Exact & Safe Alternative PO Matcher (Ambiguity Escalation)"]
+        Comp["Line-Item, Vendor & Currency Comparator"]
+        DecimalCalc["Python Decimal Arithmetic Engine"]
+        Decider["Decision Engine: VERIFIED | REVIEW REQUIRED | DISCREPANCY DETECTED"]
+    end
+
+    subgraph Data["Persistent Data & Storage"]
+        DB[("SQLAlchemy DB (SQLite / PostgreSQL)")]
+        Files["Local Storage (uploads/ & reports/)"]
+        ReportGen["ReportLab PDF & JSON Exporter"]
+    end
+
+    Client --> API
+    EP_Inv --> SM
+    SM --> Reg
+    Reg --> T1 & T2 & T3 & T4 & T5 & T6 & T7 & T8
+    T1 --> PyMuPDF & Tesseract --> PromptGuard --> Gemini & Fallback
+    T2 --> Guard
+    T3 --> Matcher
+    T4 --> Comp
+    T5 --> DecimalCalc
+    T6 --> Decider
+    T7 --> ReportGen --> Files
+    T8 --> DB
+    SM --> DB
+    EP_PO & EP_Rev & EP_Eval --> DB
+    EP_Rep --> Files

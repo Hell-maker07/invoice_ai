@@ -1,0 +1,400 @@
+{
+  "run_name": "Automated 24-Case Evaluation (Local Fallback + OCR)",
+  "dataset_size": 24,
+  "accuracy_metrics": {
+    "field_extraction_accuracy": 1.0,
+    "discrepancy_detection_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "classification_accuracy": 1.0,
+    "false_positive_rate": 0.0
+  },
+  "workflow_metrics": {
+    "successful_automated_verification_rate": 0.125,
+    "avg_processing_time_ms": 408.67,
+    "human_interventions_per_invoice": 0.875,
+    "failed_processing_rate": 0.0417
+  },
+  "operational_metrics": {
+    "manual_baseline_minutes_per_invoice": 8.5,
+    "total_manual_baseline_minutes": 204.0,
+    "estimated_time_saved_minutes": 117.14
+  },
+  "per_case_results": [
+    {
+      "case_id": "EVAL-01",
+      "scenario": "Clean invoice with exact PO match",
+      "expected_decision": "VERIFIED",
+      "actual_decision": "VERIFIED",
+      "decision_match": true,
+      "expected_discrepancy_types": [],
+      "actual_discrepancy_types": [],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 105,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.882
+    },
+    {
+      "case_id": "EVAL-02",
+      "scenario": "Multiple line items (GST INR)",
+      "expected_decision": "VERIFIED",
+      "actual_decision": "VERIFIED",
+      "decision_match": true,
+      "expected_discrepancy_types": [],
+      "actual_discrepancy_types": [],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 59,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.882
+    },
+    {
+      "case_id": "EVAL-03",
+      "scenario": "Quantity mismatch",
+      "expected_decision": "DISCREPANCY DETECTED",
+      "actual_decision": "DISCREPANCY DETECTED",
+      "decision_match": true,
+      "expected_discrepancy_types": [
+        "QUANTITY_MISMATCH"
+      ],
+      "actual_discrepancy_types": [
+        "QUANTITY_MISMATCH"
+      ],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 66,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.882
+    },
+    {
+      "case_id": "EVAL-04",
+      "scenario": "Unit price mismatch",
+      "expected_decision": "DISCREPANCY DETECTED",
+      "actual_decision": "DISCREPANCY DETECTED",
+      "decision_match": true,
+      "expected_discrepancy_types": [
+        "UNIT_PRICE_MISMATCH"
+      ],
+      "actual_discrepancy_types": [
+        "UNIT_PRICE_MISMATCH"
+      ],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 67,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.882
+    },
+    {
+      "case_id": "EVAL-05",
+      "scenario": "Incorrect subtotal",
+      "expected_decision": "DISCREPANCY DETECTED",
+      "actual_decision": "DISCREPANCY DETECTED",
+      "decision_match": true,
+      "expected_discrepancy_types": [
+        "SUBTOTAL_MISMATCH"
+      ],
+      "actual_discrepancy_types": [
+        "SUBTOTAL_MISMATCH"
+      ],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 52,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.882
+    },
+    {
+      "case_id": "EVAL-06",
+      "scenario": "Incorrect tax",
+      "expected_decision": "DISCREPANCY DETECTED",
+      "actual_decision": "DISCREPANCY DETECTED",
+      "decision_match": true,
+      "expected_discrepancy_types": [
+        "TAX_MISMATCH"
+      ],
+      "actual_discrepancy_types": [
+        "FINAL_AMOUNT_MISMATCH",
+        "TAX_MISMATCH"
+      ],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 54,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.882
+    },
+    {
+      "case_id": "EVAL-07",
+      "scenario": "Incorrect final amount",
+      "expected_decision": "DISCREPANCY DETECTED",
+      "actual_decision": "DISCREPANCY DETECTED",
+      "decision_match": true,
+      "expected_discrepancy_types": [
+        "FINAL_AMOUNT_MISMATCH"
+      ],
+      "actual_discrepancy_types": [
+        "FINAL_AMOUNT_MISMATCH"
+      ],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 55,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.882
+    },
+    {
+      "case_id": "EVAL-08",
+      "scenario": "Missing invoice number",
+      "expected_decision": "REVIEW REQUIRED",
+      "actual_decision": "REVIEW REQUIRED",
+      "decision_match": true,
+      "expected_discrepancy_types": [],
+      "actual_discrepancy_types": [],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 46,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.833
+    },
+    {
+      "case_id": "EVAL-09",
+      "scenario": "Missing vendor",
+      "expected_decision": "REVIEW REQUIRED",
+      "actual_decision": "REVIEW REQUIRED",
+      "decision_match": true,
+      "expected_discrepancy_types": [],
+      "actual_discrepancy_types": [],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 51,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.833
+    },
+    {
+      "case_id": "EVAL-10",
+      "scenario": "Missing PO reference",
+      "expected_decision": "REVIEW REQUIRED",
+      "actual_decision": "REVIEW REQUIRED",
+      "decision_match": true,
+      "expected_discrepancy_types": [],
+      "actual_discrepancy_types": [],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 60,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.833
+    },
+    {
+      "case_id": "EVAL-11",
+      "scenario": "Poor-quality scanned invoice",
+      "expected_decision": "REVIEW REQUIRED",
+      "actual_decision": "REVIEW REQUIRED",
+      "decision_match": true,
+      "expected_discrepancy_types": [],
+      "actual_discrepancy_types": [],
+      "field_accuracy": null,
+      "processing_time_ms": 5559,
+      "extraction_method": "ocr_fallback",
+      "extraction_confidence": 0.075
+    },
+    {
+      "case_id": "EVAL-12",
+      "scenario": "Low-confidence extraction (PNG)",
+      "expected_decision": "REVIEW REQUIRED",
+      "actual_decision": "REVIEW REQUIRED",
+      "decision_match": true,
+      "expected_discrepancy_types": [],
+      "actual_discrepancy_types": [],
+      "field_accuracy": null,
+      "processing_time_ms": 3034,
+      "extraction_method": "ocr_fallback",
+      "extraction_confidence": 0.077
+    },
+    {
+      "case_id": "EVAL-13",
+      "scenario": "Unmatched purchase order",
+      "expected_decision": "REVIEW REQUIRED",
+      "actual_decision": "REVIEW REQUIRED",
+      "decision_match": true,
+      "expected_discrepancy_types": [],
+      "actual_discrepancy_types": [],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 38,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.882
+    },
+    {
+      "case_id": "EVAL-14",
+      "scenario": "Ambiguous purchase order",
+      "expected_decision": "REVIEW REQUIRED",
+      "actual_decision": "REVIEW REQUIRED",
+      "decision_match": true,
+      "expected_discrepancy_types": [],
+      "actual_discrepancy_types": [],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 41,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.833
+    },
+    {
+      "case_id": "EVAL-15",
+      "scenario": "Incorrect vendor",
+      "expected_decision": "DISCREPANCY DETECTED",
+      "actual_decision": "DISCREPANCY DETECTED",
+      "decision_match": true,
+      "expected_discrepancy_types": [
+        "VENDOR_MISMATCH"
+      ],
+      "actual_discrepancy_types": [
+        "VENDOR_MISMATCH"
+      ],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 50,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.882
+    },
+    {
+      "case_id": "EVAL-16",
+      "scenario": "Duplicate invoice",
+      "expected_decision": "DISCREPANCY DETECTED",
+      "actual_decision": "DISCREPANCY DETECTED",
+      "decision_match": true,
+      "expected_discrepancy_types": [
+        "DUPLICATE_INVOICE"
+      ],
+      "actual_discrepancy_types": [
+        "DUPLICATE_INVOICE"
+      ],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 49,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.882
+    },
+    {
+      "case_id": "EVAL-17",
+      "scenario": "Invalid quantity",
+      "expected_decision": "DISCREPANCY DETECTED",
+      "actual_decision": "DISCREPANCY DETECTED",
+      "decision_match": true,
+      "expected_discrepancy_types": [
+        "INVALID_QUANTITY"
+      ],
+      "actual_discrepancy_types": [
+        "FINAL_AMOUNT_MISMATCH",
+        "INVALID_QUANTITY",
+        "LINE_TOTAL_MISMATCH",
+        "SUBTOTAL_MISMATCH",
+        "TAX_MISMATCH"
+      ],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 54,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.882
+    },
+    {
+      "case_id": "EVAL-18",
+      "scenario": "Negative unit price",
+      "expected_decision": "DISCREPANCY DETECTED",
+      "actual_decision": "DISCREPANCY DETECTED",
+      "decision_match": true,
+      "expected_discrepancy_types": [
+        "INVALID_UNIT_PRICE"
+      ],
+      "actual_discrepancy_types": [
+        "FINAL_AMOUNT_MISMATCH",
+        "INVALID_UNIT_PRICE",
+        "LINE_TOTAL_MISMATCH",
+        "SUBTOTAL_MISMATCH",
+        "TAX_MISMATCH"
+      ],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 53,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.882
+    },
+    {
+      "case_id": "EVAL-19",
+      "scenario": "Currency mismatch",
+      "expected_decision": "DISCREPANCY DETECTED",
+      "actual_decision": "DISCREPANCY DETECTED",
+      "decision_match": true,
+      "expected_discrepancy_types": [
+        "CURRENCY_MISMATCH"
+      ],
+      "actual_discrepancy_types": [
+        "CURRENCY_MISMATCH"
+      ],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 47,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.882
+    },
+    {
+      "case_id": "EVAL-20",
+      "scenario": "Incorrect discount",
+      "expected_decision": "DISCREPANCY DETECTED",
+      "actual_decision": "DISCREPANCY DETECTED",
+      "decision_match": true,
+      "expected_discrepancy_types": [
+        "DISCOUNT_MISMATCH"
+      ],
+      "actual_discrepancy_types": [
+        "DISCOUNT_MISMATCH"
+      ],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 55,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.882
+    },
+    {
+      "case_id": "EVAL-21",
+      "scenario": "Rounding boundary case (within tolerance)",
+      "expected_decision": "VERIFIED",
+      "actual_decision": "VERIFIED",
+      "decision_match": true,
+      "expected_discrepancy_types": [],
+      "actual_discrepancy_types": [],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 91,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.882
+    },
+    {
+      "case_id": "EVAL-22",
+      "scenario": "Unexpected line item",
+      "expected_decision": "DISCREPANCY DETECTED",
+      "actual_decision": "DISCREPANCY DETECTED",
+      "decision_match": true,
+      "expected_discrepancy_types": [
+        "UNEXPECTED_LINE_ITEM"
+      ],
+      "actual_discrepancy_types": [
+        "UNEXPECTED_LINE_ITEM"
+      ],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 57,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.882
+    },
+    {
+      "case_id": "EVAL-23",
+      "scenario": "Missing line item",
+      "expected_decision": "DISCREPANCY DETECTED",
+      "actual_decision": "DISCREPANCY DETECTED",
+      "decision_match": true,
+      "expected_discrepancy_types": [
+        "MISSING_LINE_ITEM"
+      ],
+      "actual_discrepancy_types": [
+        "MISSING_LINE_ITEM"
+      ],
+      "field_accuracy": 1.0,
+      "processing_time_ms": 44,
+      "extraction_method": "local_fallback_parser",
+      "extraction_confidence": 0.882
+    },
+    {
+      "case_id": "EVAL-24",
+      "scenario": "Corrupt or unreadable document",
+      "expected_decision": "REVIEW REQUIRED",
+      "actual_decision": "REVIEW REQUIRED",
+      "decision_match": true,
+      "expected_discrepancy_types": [],
+      "actual_discrepancy_types": [],
+      "field_accuracy": null,
+      "processing_time_ms": 21,
+      "extraction_method": "failed",
+      "extraction_confidence": 0.0
+    }
+  ],
+  "environment_notes": "Executed on Linux against 24 labelled synthetic cases in an isolated SQLite database. Extraction mode: local_fallback_parser + Tesseract OCR. Field accuracy covers eight fields on readable cases. Workflow metrics count review cases created. Time saved is modelled using 8.5 manual minutes per invoice and an assumed 60% saving for readable reviews. Unscored and failed cases earn no manual-time saving. The dataset uses structured fixtures and does not measure real-world vendor invoice performance."
+}

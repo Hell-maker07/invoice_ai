@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #f4f7f5;
+    color: #19332a;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid #117f5d;
+    outline-offset: 3px;
+  }
+
+  html {
+    scroll-padding-top: 5rem;
+  }
+}
+
+@layer components {
+  .workspace-width {
+    @apply mx-auto max-w-[1440px] px-4 sm:px-7 xl:px-10;
+  }
+
+  .workspace-sidebar {
+    @apply fixed inset-y-0 left-0 z-40 w-56 border-r border-[#dde7e1] bg-[#fbfdfb];
+  }
+
+  .workspace-nav-link {
+    @apply flex min-h-10 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-[13px] font-medium text-[#4c6258] transition-colors hover:bg-[#edf4ee] hover:text-[#15382d];
+  }
+
+  .workspace-nav-link[aria-current="page"] {
+    @apply bg-[#e4f1e9] font-semibold text-[#125741];
+  }
+
+  .workspace-surface {
+    @apply rounded-2xl border border-[#dce6df] bg-white shadow-[0_1px_2px_rgba(24,62,46,0.04)];
+  }
+
+  .workspace-title {
+    @apply text-[29px] font-bold leading-tight tracking-tight text-[#19352c] sm:text-[34px];
+  }
+
+  .workspace-primary {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#17694f] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#11513d] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .workspace-secondary {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[#d4e3da] bg-white px-4 py-2 text-sm font-semibold text-[#245442] transition-colors hover:bg-[#eff6f1] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .workspace-error {
+    @apply rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900;
+  }
+}
+
+.overview-hero {
+  background-color: #143a30;
+  background-image: radial-gradient(ellipse at 100% 0%, #28705a, transparent 60%);
+}
+
+.overview-hero::before {
+  position: absolute;
+  inset: 0 0 0 35%;
+  content: "";
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: linear-gradient(#dff7ed 1px, transparent 1px), linear-gradient(90deg, #dff7ed 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to left, black, transparent);
+}

@@ -1,0 +1,451 @@
+[
+  {
+    "case_id": "EVAL-01",
+    "scenario": "Clean invoice with exact PO match",
+    "file_path": "EVAL-01.pdf",
+    "expected_decision": "VERIFIED",
+    "expected_discrepancy_types": [],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-001",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Apex Industrial Supplies Ltd.",
+      "po_number": "PO-2026-1001",
+      "currency": "USD",
+      "subtotal": "2775.00",
+      "tax_amount": "222.00",
+      "final_amount": "2997.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-02",
+    "scenario": "Multiple line items (GST INR)",
+    "file_path": "EVAL-02.pdf",
+    "expected_decision": "VERIFIED",
+    "expected_discrepancy_types": [],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-002",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Nexus Cloud & Hardware Pvt Ltd",
+      "po_number": "PO-2026-2001",
+      "currency": "INR",
+      "subtotal": "404000.00",
+      "tax_amount": "72720.00",
+      "final_amount": "476720.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-03",
+    "scenario": "Quantity mismatch",
+    "file_path": "EVAL-03.pdf",
+    "expected_decision": "DISCREPANCY DETECTED",
+    "expected_discrepancy_types": [
+      "QUANTITY_MISMATCH"
+    ],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-003",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Apex Industrial Supplies Ltd.",
+      "po_number": "PO-2026-1001",
+      "currency": "USD",
+      "subtotal": "3275.00",
+      "tax_amount": "262.00",
+      "final_amount": "3537.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-04",
+    "scenario": "Unit price mismatch",
+    "file_path": "EVAL-04.pdf",
+    "expected_decision": "DISCREPANCY DETECTED",
+    "expected_discrepancy_types": [
+      "UNIT_PRICE_MISMATCH"
+    ],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-004",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Apex Industrial Supplies Ltd.",
+      "po_number": "PO-2026-1001",
+      "currency": "USD",
+      "subtotal": "2975.00",
+      "tax_amount": "238.00",
+      "final_amount": "3213.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-05",
+    "scenario": "Incorrect subtotal",
+    "file_path": "EVAL-05.pdf",
+    "expected_decision": "DISCREPANCY DETECTED",
+    "expected_discrepancy_types": [
+      "SUBTOTAL_MISMATCH"
+    ],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-005",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Apex Industrial Supplies Ltd.",
+      "po_number": "PO-2026-1001",
+      "currency": "USD",
+      "subtotal": "2875.00",
+      "tax_amount": "222.00",
+      "final_amount": "2997.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-06",
+    "scenario": "Incorrect tax",
+    "file_path": "EVAL-06.pdf",
+    "expected_decision": "DISCREPANCY DETECTED",
+    "expected_discrepancy_types": [
+      "TAX_MISMATCH"
+    ],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-006",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Apex Industrial Supplies Ltd.",
+      "po_number": "PO-2026-1001",
+      "currency": "USD",
+      "subtotal": "2775.00",
+      "tax_amount": "300.00",
+      "final_amount": "3075.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-07",
+    "scenario": "Incorrect final amount",
+    "file_path": "EVAL-07.pdf",
+    "expected_decision": "DISCREPANCY DETECTED",
+    "expected_discrepancy_types": [
+      "FINAL_AMOUNT_MISMATCH"
+    ],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-007",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Apex Industrial Supplies Ltd.",
+      "po_number": "PO-2026-1001",
+      "currency": "USD",
+      "subtotal": "2775.00",
+      "tax_amount": "222.00",
+      "final_amount": "3150.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-08",
+    "scenario": "Missing invoice number",
+    "file_path": "EVAL-08.pdf",
+    "expected_decision": "REVIEW REQUIRED",
+    "expected_discrepancy_types": [],
+    "ground_truth": {
+      "invoice_number": null,
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Apex Industrial Supplies Ltd.",
+      "po_number": "PO-2026-1001",
+      "currency": "USD",
+      "subtotal": "2775.00",
+      "tax_amount": "222.00",
+      "final_amount": "2997.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-09",
+    "scenario": "Missing vendor",
+    "file_path": "EVAL-09.pdf",
+    "expected_decision": "REVIEW REQUIRED",
+    "expected_discrepancy_types": [],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-009",
+      "invoice_date": "2026-11-20",
+      "vendor_name": null,
+      "po_number": "PO-2026-1001",
+      "currency": "USD",
+      "subtotal": "2775.00",
+      "tax_amount": "222.00",
+      "final_amount": "2997.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-10",
+    "scenario": "Missing PO reference",
+    "file_path": "EVAL-10.pdf",
+    "expected_decision": "REVIEW REQUIRED",
+    "expected_discrepancy_types": [],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-010",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Apex Industrial Supplies Ltd.",
+      "po_number": null,
+      "currency": "USD",
+      "subtotal": "2775.00",
+      "tax_amount": "222.00",
+      "final_amount": "2997.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-11",
+    "scenario": "Poor-quality scanned invoice",
+    "file_path": "EVAL-11.pdf",
+    "expected_decision": "REVIEW REQUIRED",
+    "expected_discrepancy_types": [],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-011",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Apex Industrial Supplies Ltd.",
+      "po_number": "PO-2026-1001",
+      "currency": "USD",
+      "subtotal": "2775.00",
+      "tax_amount": "222.00",
+      "final_amount": "2997.00"
+    },
+    "readable": false
+  },
+  {
+    "case_id": "EVAL-12",
+    "scenario": "Low-confidence extraction (PNG)",
+    "file_path": "EVAL-12.png",
+    "expected_decision": "REVIEW REQUIRED",
+    "expected_discrepancy_types": [],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-012",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Apex Industrial Supplies Ltd.",
+      "po_number": "PO-2026-1001",
+      "currency": "USD",
+      "subtotal": "2775.00",
+      "tax_amount": "222.00",
+      "final_amount": "2997.00"
+    },
+    "readable": false
+  },
+  {
+    "case_id": "EVAL-13",
+    "scenario": "Unmatched purchase order",
+    "file_path": "EVAL-13.pdf",
+    "expected_decision": "REVIEW REQUIRED",
+    "expected_discrepancy_types": [],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-013",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Apex Industrial Supplies Ltd.",
+      "po_number": "PO-2026-9999",
+      "currency": "USD",
+      "subtotal": "2775.00",
+      "tax_amount": "222.00",
+      "final_amount": "2997.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-14",
+    "scenario": "Ambiguous purchase order",
+    "file_path": "EVAL-14.pdf",
+    "expected_decision": "REVIEW REQUIRED",
+    "expected_discrepancy_types": [],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-014",
+      "invoice_date": "2026-11-22",
+      "vendor_name": "Meridian Office Logistics",
+      "po_number": null,
+      "currency": "USD",
+      "subtotal": "4860.00",
+      "tax_amount": "486.00",
+      "final_amount": "5346.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-15",
+    "scenario": "Incorrect vendor",
+    "file_path": "EVAL-15.pdf",
+    "expected_decision": "DISCREPANCY DETECTED",
+    "expected_discrepancy_types": [
+      "VENDOR_MISMATCH"
+    ],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-015",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Omega Unregistered Traders LLC",
+      "po_number": "PO-2026-1001",
+      "currency": "USD",
+      "subtotal": "2775.00",
+      "tax_amount": "222.00",
+      "final_amount": "2997.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-16",
+    "scenario": "Duplicate invoice",
+    "file_path": "EVAL-16.pdf",
+    "expected_decision": "DISCREPANCY DETECTED",
+    "expected_discrepancy_types": [
+      "DUPLICATE_INVOICE"
+    ],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-001",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Apex Industrial Supplies Ltd.",
+      "po_number": "PO-2026-1001",
+      "currency": "USD",
+      "subtotal": "2775.00",
+      "tax_amount": "222.00",
+      "final_amount": "2997.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-17",
+    "scenario": "Invalid quantity",
+    "file_path": "EVAL-17.pdf",
+    "expected_decision": "DISCREPANCY DETECTED",
+    "expected_discrepancy_types": [
+      "INVALID_QUANTITY"
+    ],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-017",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Apex Industrial Supplies Ltd.",
+      "po_number": "PO-2026-1001",
+      "currency": "USD",
+      "subtotal": "2775.00",
+      "tax_amount": "222.00",
+      "final_amount": "2997.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-18",
+    "scenario": "Negative unit price",
+    "file_path": "EVAL-18.pdf",
+    "expected_decision": "DISCREPANCY DETECTED",
+    "expected_discrepancy_types": [
+      "INVALID_UNIT_PRICE"
+    ],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-018",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Apex Industrial Supplies Ltd.",
+      "po_number": "PO-2026-1001",
+      "currency": "USD",
+      "subtotal": "2775.00",
+      "tax_amount": "222.00",
+      "final_amount": "2997.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-19",
+    "scenario": "Currency mismatch",
+    "file_path": "EVAL-19.pdf",
+    "expected_decision": "DISCREPANCY DETECTED",
+    "expected_discrepancy_types": [
+      "CURRENCY_MISMATCH"
+    ],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-019",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Apex Industrial Supplies Ltd.",
+      "po_number": "PO-2026-1001",
+      "currency": "EUR",
+      "subtotal": "2775.00",
+      "tax_amount": "222.00",
+      "final_amount": "2997.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-20",
+    "scenario": "Incorrect discount",
+    "file_path": "EVAL-20.pdf",
+    "expected_decision": "DISCREPANCY DETECTED",
+    "expected_discrepancy_types": [
+      "DISCOUNT_MISMATCH"
+    ],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-020",
+      "invoice_date": "2026-11-22",
+      "vendor_name": "Apex Industrial Supplies Ltd.",
+      "po_number": "PO-2026-1002",
+      "currency": "USD",
+      "subtotal": "3200.00",
+      "tax_amount": "256.00",
+      "final_amount": "3456.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-21",
+    "scenario": "Rounding boundary case (within tolerance)",
+    "file_path": "EVAL-21.pdf",
+    "expected_decision": "VERIFIED",
+    "expected_discrepancy_types": [],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-021",
+      "invoice_date": "2026-11-23",
+      "vendor_name": "Vanguard Precision Components",
+      "po_number": "PO-2026-3001",
+      "currency": "USD",
+      "subtotal": "2220.00",
+      "tax_amount": "162.77",
+      "final_amount": "2332.77"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-22",
+    "scenario": "Unexpected line item",
+    "file_path": "EVAL-22.pdf",
+    "expected_decision": "DISCREPANCY DETECTED",
+    "expected_discrepancy_types": [
+      "UNEXPECTED_LINE_ITEM"
+    ],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-022",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Apex Industrial Supplies Ltd.",
+      "po_number": "PO-2026-1001",
+      "currency": "USD",
+      "subtotal": "3025.00",
+      "tax_amount": "242.00",
+      "final_amount": "3267.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-23",
+    "scenario": "Missing line item",
+    "file_path": "EVAL-23.pdf",
+    "expected_decision": "DISCREPANCY DETECTED",
+    "expected_discrepancy_types": [
+      "MISSING_LINE_ITEM"
+    ],
+    "ground_truth": {
+      "invoice_number": "INV-EVAL-023",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Apex Industrial Supplies Ltd.",
+      "po_number": "PO-2026-1001",
+      "currency": "USD",
+      "subtotal": "2050.00",
+      "tax_amount": "164.00",
+      "final_amount": "2214.00"
+    },
+    "readable": true
+  },
+  {
+    "case_id": "EVAL-24",
+    "scenario": "Corrupt or unreadable document",
+    "file_path": "EVAL-24.pdf",
+    "expected_decision": "REVIEW REQUIRED",
+    "expected_discrepancy_types": [],
+    "ground_truth": {},
+    "readable": false
+  }
+]
