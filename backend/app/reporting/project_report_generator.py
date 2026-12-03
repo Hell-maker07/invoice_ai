@@ -20,6 +20,7 @@ from app.config import PROJECT_ROOT
 
 RESULTS_JSON = PROJECT_ROOT / "backend" / "evaluation" / "results.json"
 OUT_PDF = PROJECT_ROOT / "docs" / "InvoiceGuard_AI_Project_Report.pdf"
+GITHUB_REPO_URL = "https://github.com/Hell-maker07/invoice_ai"
 
 FOREST = colors.HexColor("#14532D")
 LIGHT_GREEN = colors.HexColor("#ECFDF5")
@@ -106,6 +107,13 @@ def generate_project_report() -> Path:
     story.append(
         Paragraph(
             "College AI Project Report | Autonomous Accounts Payable Verification & Discrepancy Detection",
+            sub_s,
+        )
+    )
+
+    story.append(
+        Paragraph(
+            f'GitHub repository <link href="{GITHUB_REPO_URL}" color="#146047"><u>{GITHUB_REPO_URL}</u></link>',
             sub_s,
         )
     )
